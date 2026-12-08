@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trắc Nghiệm Xét Nghiệm Y Học (83 Câu)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5d6b82;
+      --border: #e1e7f0;
+      --primary: #3b5bdb;
+      --primary-hover: #2f49b8;
+      --primary-soft: #eef2ff;
+      --ok: #198754;
+      --ok-bg: #eaf7ef;
+      --ok-border: #8dd3a8;
+      --err: #dc3545;
+      --err-bg: #fdf0f1;
+      --err-border: #f1a6ad;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --shadow: 0 10px 30px rgba(24, 34, 48, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 48px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.65rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 0.96rem;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .topic-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .topic-btn:hover {
+      border-color: #b9c6f7;
+      background: #fafbff;
+    }
+
+    .topic-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .topic-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .topic-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 14px 16px;
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 22px;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      user-select: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 11px;
+      border: none;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #edf1f8;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #e1e7f2; }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Quiz screen */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: #f1f4fa;
+      color: var(--text);
+    }
+
+    .pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .pill.err { background: var(--err-bg); color: var(--err); }
+    .pill.streak { background: #fff4e5; color: #b45309; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: #e9eef6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .q-text {
+      font-size: 1.07rem;
+      font-weight: 600;
+      white-space: pre-line;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.96rem;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      color: var(--text);
+    }
+
+    .choice:hover:not(:disabled) {
+      border-color: #aebcf5;
+      background: #f9faff;
+    }
+
+    .choice-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #eef2f8;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+    }
+    .choice.correct .choice-key {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .choice.wrong {
+      border-color: var(--err-border);
+      background: var(--err-bg);
+    }
+    .choice.wrong .choice-key {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .feedback {
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .feedback.ok { display: block; background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+    .feedback.err { display: block; background: var(--err-bg); color: var(--err); border: 1px solid var(--err-border); }
+
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Summary screen */
+    .score-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 18px 0 22px;
+    }
+
+    .score-item {
+      padding: 14px;
+      border-radius: 12px;
+      background: #f7f9fd;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .score-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .score-lbl {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .review-list {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-item {
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--err-border);
+      background: #fff9fa;
+    }
+
+    .review-q {
+      font-weight: 600;
+      white-space: pre-line;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .review-ans {
+      font-size: 0.9rem;
+      margin: 3px 0;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="card">
+      <h1>Trò Chơi Trắc Nghiệm Xét Nghiệm Y Học</h1>
+      <p class="subtitle">
+        Tổng hợp từ bộ ảnh đề thi trong thư mục <strong>trắc nghiệm</strong> (83 câu hỏi hoàn chỉnh, mỗi câu 1 đáp án đúng và 3 đáp án sai).
+      </p>
+
+      <div class="topic-grid" id="topic-grid"></div>
+
+      <div class="options-row">
+        <label class="check-label">
+          <input type="checkbox" id="opt-shuffle-q" checked />
+          Trộn thứ tự câu hỏi
+        </label>
+        <label class="check-label">
+          <input type="checkbox" id="opt-shuffle-a" checked />
+          Trộn thứ tự đáp án A/B/C/D
+        </label>
+      </div>
+
+      <button class="btn btn-primary" id="btn-start">Bắt đầu làm bài</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="card hidden">
+      <div class="topbar">
+        <div class="stats">
+          <span class="pill" id="stat-progress">Câu 1 / 83</span>
+          <span class="pill ok" id="stat-ok">Đúng: 0</span>
+          <span class="pill err" id="stat-err">Sai: 0</span>
+          <span class="pill streak" id="stat-streak">Chuỗi: 0</span>
+        </div>
+        <button class="btn btn-secondary" id="btn-quit" style="padding: 7px 14px; font-size: 0.86rem;">Thoát</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div class="q-meta">
+        <span class="badge" id="q-topic">Chuyên đề</span>
+        <span class="badge badge-warn hidden" id="q-purple-note">Đáp án tạm theo lựa chọn tô tím (chưa có nhãn hệ thống)</span>
+      </div>
+
+      <div class="q-text" id="q-text"></div>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+
+      <div class="actions">
+        <span class="kbd-hint">Phím tắt: 1–4 hoặc A–D để chọn • Enter để tiếp tục</span>
+        <button class="btn btn-primary" id="btn-next" disabled>Câu tiếp theo →</button>
+      </div>
+    </div>
+
+    <!-- SUMMARY SCREEN -->
+    <div id="summary-screen" class="card hidden">
+      <h1>Kết Quả Làm Bài</h1>
+      <div class="score-box">
+        <div class="score-item">
+          <div class="score-val" id="sum-score" style="color: var(--primary);">0/0</div>
+          <div class="score-lbl">Số câu đúng</div>
+        </div>
+        <div class="score-item">
+          <div class="score-val" id="sum-pct" style="color: var(--ok);">0%</div>
+          <div class="score-lbl">Tỷ lệ chính xác</div>
+        </div>
+        <div class="score-item">
+          <div class="score-val" id="sum-time">00:00</div>
+          <div class="score-lbl">Thời gian</div>
+        </div>
+        <div class="score-item">
+          <div class="score-val" id="sum-best-streak" style="color: #b45309;">0</div>
+          <div class="score-lbl">Chuỗi đúng dài nhất</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-primary" id="btn-retry-wrong" class="hidden">Làm lại các câu sai</button>
+          <button class="btn btn-secondary" id="btn-restart">Chơi lại từ đầu</button>
+        </div>
+      </div>
+
+      <div id="review-section" class="hidden">
+        <h3 style="margin: 24px 0 8px;">Xem lại các câu trả lời sai</h3>
+        <div class="review-list" id="review-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TOPICS = [
+      { id: "all", name: "Tất cả chuyên đề", desc: "Toàn bộ 83 câu hỏi hoàn chỉnh" },
+      { id: "qlcl", name: "Quản lý chất lượng & ATSH", desc: "24 câu (đáp án tạm theo lựa chọn tô tím)" },
+      { id: "visinh", name: "Vi sinh & Sinh học phân tử", desc: "12 câu (có nhãn Đúng từ hệ thống)" },
+      { id: "hoasinh", name: "Hóa sinh & Miễn dịch", desc: "24 câu (có nhãn Đúng từ hệ thống)" },
+      { id: "huyethoc", name: "Huyết học & Truyền máu", desc: "23 câu (có nhãn Đúng từ hệ thống)" }
+    ];
+
+    const QUESTIONS = [
+      // === CHUYÊN ĐỀ 1: QUẢN LÝ CHẤT LƯỢNG & ATSH (24 câu, purple_selected) ===
+      {
+        topic: "qlcl",
+        num: 1,
+        source: "purple_selected",
+        q: "Các thời điểm cần thực hiện xây dựng đường chuẩn (Calibration) là:",
+        choices: [
+          "Thay đổi lot thuốc thử.",
+          "Sau khi bảo trì, thay thế phụ kiện của trang thiết bị.",
+          "Định kỳ theo hướng dẫn của nhà sản xuất.",
+          "Tất cả đáp án trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 2,
+        source: "purple_selected",
+        q: "Khi xây dựng đường chuẩn, việc phải sử dụng mẫu có nồng độ chuẩn đã biết để:",
+        choices: [
+          "Để đánh giá chất lượng thuốc thử tại thời điểm xác định, từ đó đưa ra hành động khắc phục.",
+          "Để làm mẫu ngoại kiểm để làm cơ sở đánh giá chất lượng kết quả xét nghiệm.",
+          "Để thiết lập mối tương quan giữa tín hiệu đo và nồng độ thực tại thời điểm xác định.",
+          "Để kiểm tra độ ổn định thiết bị, hóa chất tại những thời điểm khác nhau trong ngày làm việc."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 3,
+        source: "purple_selected",
+        q: "Phát biểu ĐÚNG khi nói về nguyên tắc thực hiện nội kiểm tra chất lượng xét nghiệm (IQC) là:",
+        choices: [
+          "Thực hiện ở điều kiện thật lý tưởng để đảm bảo kết quả IQC luôn trong giới hạn kiểm soát của PXN.",
+          "Vật liệu nội kiểm tốt nhất nên sử dụng vật liệu do chính nhà sản xuất thuốc thử, thiết bị cung cấp.",
+          "Chỉ trả kết quả XN khi và chỉ khi kết quả IQC nằm trong giới hạn kiểm soát của PXN.",
+          "Tất cả phát biểu trên đều đúng."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 4,
+        source: "purple_selected",
+        q: "Tầm quan trọng của nội kiểm tra là:",
+        choices: [
+          "Cơ sở chấp nhận hoặc không chấp nhận kết quả xét nghiệm, theo dõi và kiểm soát xét nghiệm ở nhiều mức nồng độ khác nhau.",
+          "Phương thức tự đánh giá năng lực nhân sự, chất lượng thuốc thử, thiết bị, môi trường làm việc.",
+          "Hồ sơ lưu dài hạn để rút kết kinh nghiệm, không ngừng cải tiến hơn, đào tạo và huấn luyện nhân viên.",
+          "Tất cả đều đúng."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 5,
+        source: "purple_selected",
+        q: "Cơ sở xây dựng tần suất thực hiện nội kiểm tra chất lượng xét nghiệm là:",
+        choices: [
+          "Quy định chuyên môn và khuyến cáo từ cơ quan y tế và nhà sản xuất.",
+          "Độ ổn định và độ tin cậy của hệ thống xét nghiệm.",
+          "Mức độ ảnh hưởng đến lâm sàng và tần suất thực hiện xét nghiệm đó.",
+          "Tất cả cơ sở trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 6,
+        source: "purple_selected",
+        q: "Phát biểu ĐÚNG khi nói về mẫu vật liệu nội kiểm tự sản xuất tại Khoa Xét nghiệm:",
+        choices: [
+          "Vật liệu nội kiểm cho xét nghiệm định nhóm máu luôn là mẫu máu bệnh nhân cũ đã biết nhóm máu.",
+          "Nội kiểm tra cho test nhanh Dengue IgM/IgG, test nhanh Dengue NS1Ag chính là vạch Control sẵn có.",
+          "Trong xét nghiệm VS, mẫu nội kiểm tự sản xuất là mẫu máu từ bệnh viện khác đã biết trước kết quả.",
+          "Tất cả phát biểu trên đều sai."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 7,
+        source: "purple_selected",
+        q: "Mục đích của việc chiết (aliquot) vật liệu nội kiểm vào từng tuýp eppendorf riêng biệt một lượng vừa đủ dùng là để:",
+        choices: [
+          "Hạn chế biến tính các thành phần bên trong do rã đông nhiều lần.",
+          "Đảm bảo tính đồng nhất, ổn định, thuận tiện khi thực hiện IQC.",
+          "Tránh nhiễm chéo, nhiễm bẩn vào mẫu vật liệu nội kiểm.",
+          "Tất cả đáp án trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 8,
+        source: "purple_selected",
+        q: "Nguyên tắc KHÔNG ĐÚNG khi hoàn nguyên mẫu nội kiểm là:",
+        choices: [
+          "Luôn đọc kỹ hướng dẫn của nhà sản xuất trước khi sử dụng.",
+          "Đảm bảo mẫu nằm ở đáy lọ hoàn toàn trước khi mở mục đích tránh thất thoát mẫu khi mở nắp.",
+          "Đối với mẫu nội kiểm đông khô, tuân thủ điều kiện hoàn nguyên theo khuyến cáo từ nhà sản xuất.",
+          "Mẫu nội kiểm đông khô sau khi hoàn nguyên có thể sử dụng ngay trong trường hợp khẩn cấp."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 9,
+        source: "purple_selected",
+        q: "Nguyên tắc KHÔNG ĐÚNG khi chuẩn bị và phân tích mẫu nội kiểm là:",
+        choices: [
+          "Lăn lọ mẫu trong lòng bàn tay 20-30 giây theo chiều ngang, thỉnh thoảng đảo chiều.",
+          "Trộn đều dung dịch bằng thiết bị Vortex.",
+          "Mẫu nội kiểm phải trở về nhiệt độ phòng trước khi phân tích.",
+          "Dùng micropipette hút trộn đều, nhẹ nhàng mẫu nội kiểm trước khi phân tích trên thiết bị xét nghiệm."
+        ],
+        correct: 1
+      },
+      {
+        topic: "qlcl",
+        num: 10,
+        source: "purple_selected",
+        q: "Nguyên tắc KHÔNG ĐÚNG khi đánh giá kết quả nội kiểm là:",
+        choices: [
+          "Kết quả nội kiểm tra hiện tại và kết quả nội kiểm tra của những ngày trước đó.",
+          "Kết quả nội kiểm tra ở 02 mức nồng độ bình thường và cao trong cùng thời điểm.",
+          "Kết quả nội kiểm tra biểu diễn trên biểu đồ Levey-Jennings.",
+          "Các quy tắc Westgard, hiện tượng lệch, trượt."
+        ],
+        correct: 1
+      },
+      {
+        topic: "qlcl",
+        num: 11,
+        source: "purple_selected",
+        q: "Phát biểu ĐÚNG khi nói về giới hạn kiểm soát:",
+        choices: [
+          "Là kết quả của quá trình hiệu chuẩn (calibration).",
+          "Hằng định, không phụ thuộc vào lot thuốc thử, hóa chất, vật liệu nội kiểm.",
+          "Xây dựng mới khi có điều chỉnh và thay đổi trang thiết bị.",
+          "PXN cần thu thập và thực hiện phân tích mẫu bệnh nhân liên tục trong ít nhất 20 ngày."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 12,
+        source: "purple_selected",
+        q: "Phát biểu ĐÚNG về quy định nội kiểm môi trường nuôi cấy – phân lập tại Khoa XN:",
+        choices: [
+          "Đánh giá ngoại quan, khả năng nuôi cấy – phân lập, độ vô trùng.",
+          "Đánh giá khả năng phân biệt tính chất Gram âm và Gram dương.",
+          "Đánh giá nồng độ vi khuẩn thấp nhất mà môi trường có thể nuôi cấy.",
+          "Đánh giá số khúm khuẩn (chùng chuẩn) phát triển trên môi trường."
+        ],
+        correct: 0
+      },
+      {
+        topic: "qlcl",
+        num: 13,
+        source: "purple_selected",
+        q: "Phát biểu ĐÚNG về quy định nội kiểm thuốc nhuộm tại Khoa XN:",
+        choices: [
+          "Tần suất thực hiện hàng tuần hoặc khi đổi lọt thuốc nhuộm mới.",
+          "Mẫu thực hiện QC thuốc nhuộm Gram là vi khuẩn MTB và E.coli.",
+          "Mẫu thực hiện QC thuốc nhuộm ZN là huyền dịch vi khuẩn 0,5 McF.",
+          "Tất cả phát biểu trên đều sai."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 14,
+        source: "purple_selected",
+        q: "Phát biểu ĐÚNG khi nói về quy định nội kiểm kháng sinh đồ:",
+        choices: [
+          "Kết quả đánh giá đĩa kháng sinh phải nằm trong giới hạn cho phép của Khoa Xét nghiệm.",
+          "Đánh giá môi trường MHA bằng cách thử kháng sinh đồ trên vi khuẩn phân lập từ bệnh phẩm trước đó.",
+          "Nội kiểm que MIC thực hiện trên chùng chuẩn, kết quả phải nằm trong giới hạn quy định của CLSI.",
+          "Cả ba phát biểu trên đều đúng."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 15,
+        source: "purple_selected",
+        q: "Cho biểu đồ Levey-Jennings của 2 mức nồng độ xét nghiệm Cholesterol total như sau: Phát biểu ĐÚNG là:\n[Kèm hình ảnh biểu đồ Levey-Jennings CONTROL 1: Cholesterol (mg/dL) và CONTROL 2: Cholesterol (mg/dL)]",
+        choices: [
+          "Kết quả ngày thứ 11 không được ký duyệt vì cả hai mức Control đều vi phạm lỗi +3s.",
+          "Kết quả ngày thứ 13 và thứ 14 không được ký duyệt vì vi phạm R4s.",
+          "Kết quả ngày thứ 5 không được ký duyệt vì vi phạm lỗi -3s ở Control 1.D.",
+          "Không có phát biểu nào là đúng."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 16,
+        source: "purple_selected",
+        q: "Tiếp tục câu 15, nguyên nhân hàng đầu có thể làm cho kết quả Control 1 ngày 5 vi phạm quy tắc Westgard:",
+        choices: [
+          "Thuốc thử xét nghiệm Cholesterol total bị biến tính hoàn toàn.",
+          "Bóng đèn bị già nên ảnh hưởng đến phương pháp đo quang.",
+          "Vật liệu nội kiểm Control 1 bị biến tính do bảo quản hoặc do thao tác sai.",
+          "Sử dụng nhầm mẫu Control 2 để kiểm tra chất lượng xét nghiệm mức Control 1."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 17,
+        source: "purple_selected",
+        q: "Tiếp tục câu 15, trong trường hợp là KTV thực hiện IQC vào ngày thứ 14, hành động tiếp theo là:",
+        choices: [
+          "Ngừng thực hiện xét nghiệm và ngừng trả kết quả thông số XN Cholesterol.B.",
+          "Tiếp tục thực hiện xét nghiệm vì lỗi 1-2s chỉ cần theo dõi.",
+          "Lập tức hiệu chuẩn (calibration) lại thông số XN Cholesterol.",
+          "Không có hành động đúng."
+        ],
+        correct: 0
+      },
+      {
+        topic: "qlcl",
+        num: 18,
+        source: "purple_selected",
+        q: "BN K, 60 tuổi, chẩn đoán suy thận mạn tính độ 3, có triệu chứng tổn thương thực thể và thiếu máu nhẹ, được chỉ định xét nghiệm Creatinin tại Khoa XN (phương pháp Jaffé).\n• Ngày 16/6/2023, xét nghiệm Creatinin có kết quả là 3.2mg/dL (0.8-1.2mg/dL), xếp vào suy thận độ 2\n• Tuy nhiên, kết quả cũ ngày 07/6/2023 là 4.5mg/dL (0.8-1.2mg/dL), xếp vào suy thận độ 3.\nBác sĩ lâm sàng cho rằng, kết quả ngày 16/6/2023 không tin cậy vì không phù hợp với diễn tiến sinh lý bệnh. Khoa Xét nghiệm đã có những hành động sau:\n• Kiểm tra lại kết quả QC, kết quả như hình sau: [Biểu đồ Levey-Jennings từ ngày 1 đến ngày 18]\n• Kiểm tra mẫu máu thấy: chống đông Li-Heparin, 1,5-2 mL, mẫu không đông, huyết tương vàng trong.\n• Thiết bị hoạt động bình thường, đã được kiểm tra bảo dưỡng bảo trì định kỳ\nDựa vào những dữ kiện trên, nguyên nhân dẫn đến sự không phù hợp kết quả Creatinin trên là:",
+        choices: [
+          "Điều dưỡng lấy mẫu lúc đang truyền dịch nên kết quả bị pha loãng so với thực tế.",
+          "Thời gian vận chuyển mẫu về Khoa XN kéo dài làm Creatinin bị phân huỷ.",
+          "Bị nhiễm chất EDTA làm ảnh hưởng đến phương pháp Jaffé định lượng Creatinin.",
+          "Thuốc thử dùng trong định lượng Creatinin bị biến tính theo thời gian."
+        ],
+        correct: 3
+      },
+      {
+        topic: "qlcl",
+        num: 19,
+        source: "purple_selected",
+        q: "Tiếp tục câu 18, hành động tiếp theo là:\n1. Ngừng thực hiện xét nghiệm, ngừng trả kết quả thông số XN Creatinin.\n2. Thu hồi các kết quả cũ theo quy trình Khoa XN ban hành.\n3. Thực hiện ghi nhận hồ sơ (HS) KQ nội kiểm không đạt, HS sự không phù hợp, HS theo dõi khiếu nại khách hàng.\n4. Calib lại xét nghiệm Creatinin, nội kiểm tra chất lượng XN, xử lí đến khi kiểm soát thành công.\n5. Trả KQ Creatinin mới sau khắc phục SKPH cho Khoa LS.\nChọn thứ tự đúng:",
+        choices: [
+          "1,2,4,5,3",
+          "1,3,2,4,5",
+          "4,5,1,2,3",
+          "3,2,1,4,5"
+        ],
+        correct: 1
+      },
+      {
+        topic: "qlcl",
+        num: 21,
+        source: "purple_selected",
+        q: "Theo Tiêu chí đánh giá mức chất lượng phòng xét nghiệm y học (2429/QĐ-BYT) nguyên tắc xếp hạng chất lượng phòng xét nghiệm phụ thuộc vào:",
+        choices: [
+          "Thâm niên hoạt động của đơn vị.",
+          "Tổng diện tích phòng xét nghiệm và tổng số trang thiết bị.",
+          "Tổng điểm và mức độ hoàn thành các tiêu chí bắt buộc.",
+          "Chuyên môn của trưởng khoa xét nghiệm."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 22,
+        source: "purple_selected",
+        q: "Ý nghĩa việc yêu cầu phòng xét nghiệm phải đạt toàn bộ các tiêu chí bắt buộc tương ứng với từng mức xếp loại:",
+        choices: [
+          "Đảm bảo đủ chỉ tiêu tài chính.",
+          "Đảm bảo chất lượng tối thiểu và tính an toàn cốt lõi ở mỗi mức.",
+          "Đảm bảo công nhận lâm sàng cho mọi xét nghiệm.",
+          "Đảm bảo sự công bằng giữa các cơ sở."
+        ],
+        correct: 1
+      },
+      {
+        topic: "qlcl",
+        num: 23,
+        source: "purple_selected",
+        q: "Sổ tay dịch vụ khách hàng KHÔNG bao gồm nội dung:",
+        choices: [
+          "Danh mục dịch vụ xét nghiệm.",
+          "Quy trình tiếp nhận phản hồi.",
+          "Cơ cấu tổ chức của phòng xét nghiệm.",
+          "Thời gian trả kết quả xét nghiệm."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 24,
+        source: "purple_selected",
+        q: "Khi nhận được kết quả ngoại kiểm bất thường hoặc không đạt, phòng xét nghiệm cần:",
+        choices: [
+          "Bỏ qua nếu các xét nghiệm nội kiểm vẫn đạt.",
+          "Tiếp tục làm bình thường và đợi đợt ngoại kiểm tiếp theo.",
+          "Phân tích nguyên nhân sai lệch và thực hiện hành động khắc phục.",
+          "Gửi mẫu lại cho trung tâm ngoại kiểm để yêu cầu xét lại."
+        ],
+        correct: 2
+      },
+      {
+        topic: "qlcl",
+        num: 25,
+        source: "purple_selected",
+        q: "Trang bị KHÔNG yêu cầu trong phòng xét nghiệm đạt mức an toàn sinh học cấp 2:\n1. Nồi hấp tiệt trùng\n2. Phòng đệm\n3. Dụng cụ xử lí tràn đổ\n4. Nơi rửa tay\n5. Phòng áp lực âm\n6. Trang phục bảo hộ áp lực dương\n7. Kính hiển vi quang học\n8. Bộ dụng cụ sơ cấp cứu\n9. Vòi tắm khẩn cấp và dụng cụ rửa mắt\n10. Thùng phân loại rác\n11. Tủ an toàn sinh học (cấp I và/hoặc cấp II)\n12. Máy ly tâm có nắp",
+        choices: [
+          "2,5,6,7",
+          "1,8,9,11",
+          "3,8,9,12",
+          "4,6,7,11"
+        ],
+        correct: 0
+      },
+
+      // === CHUYÊN ĐỀ 2: VI SINH & SINH HỌC PHÂN TỬ (12 câu) ===
+      {
+        topic: "visinh",
+        num: 3,
+        source: "dung",
+        q: "Nguyên nhân dẫn đến chủng vi khuẩn Gram dương có thể bắt màu như vi khuẩn Gram âm là:",
+        choices: [
+          "Lứa cấy già, dung dịch lugol biến tính, tẩy màu quá lâu.",
+          "Làm phiến phết quá dầy, thời gian tẩy màu bằng dung dịch alcohol quá ít.",
+          "Không thực hiện bước tẩy cồn làm cho màu nhuộm safranin lưu lại trên thành vi khuẩn.",
+          "Tất cả phát biểu trên."
+        ],
+        correct: 0
+      },
+      {
+        topic: "visinh",
+        num: 5,
+        source: "dap_an_dung",
+        q: "Kết quả nhuộm Ziehl-neelsen nhìn thấy 7 trực khuẩn mỏng bắt màu hồng khi soi 100 quang trường, kết quả sẽ được đánh giá là:",
+        choices: [
+          "AFB DƯƠNG TÍNH 1+",
+          "AFB DƯƠNG TÍNH 2+",
+          "AFB DƯƠNG TÍNH 3+",
+          "AFB DƯƠNG TÍNH 7 AFB/100 vi trường"
+        ],
+        correct: 3
+      },
+      {
+        topic: "visinh",
+        num: 7,
+        source: "dap_an_dung",
+        q: "Cầu khuẩn Gram dương được chẩn đoán là phế cầu khi:",
+        choices: [
+          "Cho tiêu huyết α, trắc nghiệm coagulase dương",
+          "Cho tiêu huyết α, nhạy cảm với Bacitracin",
+          "Tiêu huyết α, Taxo P dương, tan trong muối mật",
+          "Tất cả đáp án trên đều đúng"
+        ],
+        correct: 2
+      },
+      {
+        topic: "visinh",
+        num: 9,
+        source: "dap_an_dung",
+        q: "Vi khuẩn nào sau đây được xem là tác nhân gây bệnh chủ yếu trong mẫu phết amidan:",
+        choices: [
+          "Streptococcus pyogenes",
+          "Streptococcus agalactiae",
+          "Staphylococcus aureus",
+          "Streptococcus pneumoniae"
+        ],
+        correct: 0
+      },
+      {
+        topic: "visinh",
+        num: 11,
+        source: "dung",
+        q: "Vi khuẩn cần đặc biệt lưu ý khi phân tích các mẫu mủ áp xe:",
+        choices: [
+          "Staphylococcus aureus",
+          "Neisseria gonorrhoeae",
+          "Haemophilus influenzae",
+          "Vibrio vulnificus"
+        ],
+        correct: 0
+      },
+      {
+        topic: "visinh",
+        num: 12,
+        source: "dung",
+        q: "Phân tích dịch huyết trắng ở phụ nữ mang thai nên lưu ý bắt tác nhân nào sau đây:",
+        choices: [
+          "Khúm Streptococcus tiêu huyết alpha",
+          "Khúm Streptococcus tiêu huyết beta",
+          "Khúm Staphylococcus tiêu huyết beta",
+          "Khúm Staphylococcus tiêu huyết gamma"
+        ],
+        correct: 1
+      },
+      {
+        topic: "visinh",
+        num: 15,
+        source: "dung",
+        q: "Kháng sinh đồ bằng phương pháp khuyếch tán đĩa với Streptococcus sp. cần thực hiện trên môi trường:",
+        choices: [
+          "Mueller Hinton Agar",
+          "Mueller Hinton Blood Agar",
+          "Mueller Hinton Chocalate Agar",
+          "Mueller Hinton Horse Blood Agar"
+        ],
+        correct: 1
+      },
+      {
+        topic: "visinh",
+        num: 20,
+        source: "dap_an_dung",
+        q: "Để phát hiện AmpC cảm ứng cần đặt đĩa kháng sinh ceftazidime gần với đĩa kháng sinh:",
+        choices: [
+          "Cefotaxime",
+          "Cefoxitin",
+          "Cefoperazone",
+          "Cefuroxine"
+        ],
+        correct: 1
+      },
+      {
+        topic: "visinh",
+        num: 21,
+        source: "dap_an_dung",
+        q: "Cho hình ảnh hai phương pháp ly trích DNA như sau:\n[Hình ảnh] Phương pháp ly trích DNA bằng hạt từ phủ silica (A) và phương pháp ly trích DNA bằng cột lọc silica (B)\nPhát biểu ĐÚNG là:",
+        choices: [
+          "Từ trường sẽ giúp DNA gắn chặt lên màng silica của hạt từ và cột lọc.",
+          "Phương pháp ly trích DNA bằng cột lọc silica được ứng dụng rộng rãi trên các hệ thống ly trích tự động.",
+          "Tương tác ion đã giúp DNA gắn vào bề mặt silica trong điều kiện muối chaotrope cao.",
+          "Tất cả phát biểu trên đều đúng"
+        ],
+        correct: 2
+      },
+      {
+        topic: "visinh",
+        num: 23,
+        source: "dung",
+        q: "Phát biểu ĐÚNG khi so sánh các thành phần tham gia phản ứng PCR cổ điển và real-time PCR là:",
+        choices: [
+          "Trong phản ứng PCR cổ điển, chỉ sử dụng hoặc mồi xuôi hoặc mồi ngược.",
+          "Taq DNA polymerase bền nhiệt, tổng hợp chuỗi DNA mới dựa trên mạch khuôn, từ vị trí mồi đã gắn.",
+          "Đoạn dò (probe) là thành phần bắt buộc, quyết định tính đặc hiệu phản ứng PCR cổ điển.",
+          "Tất cả phát biểu trên đều đúng"
+        ],
+        correct: 1
+      },
+      {
+        topic: "visinh",
+        num: 24,
+        source: "dap_an_dung",
+        q: "PXN xây dựng đường chuẩn (Standard curves) cho phương pháp real-time PCR, kết quả như sau: E%= 78%; r² = 0,921; slope = -3,99\nNhận xét nào sau đây là PHÙ HỢP là:",
+        choices: [
+          "Hiệu suất phản ứng real-time PCR là 0,921 tương ứng 92,1%, đạt yêu cầu.",
+          "Hệ số tương quan tuyến tính tốt với E% = 78%, chấp nhận được trong thực tế lâm sàng.",
+          "Độ dốc (slope) càng nhỏ chứng tỏ tính tương quan mạnh giữa giá trị Ct và nồng độ DNA.",
+          "Không có nhận xét nào phù hợp"
+        ],
+        correct: 3
+      },
+      {
+        topic: "visinh",
+        num: 25,
+        source: "dung",
+        q: "Một KTV thực hiện xét nghiệm định 4 loại serotype virus Dengue. Kết quả như sau:\n[Bảng Giếng 1 (Mẫu A): Không ghi nhận bất kỳ tín hiệu nào; Giếng 2 (Mẫu B): Ct: 25 - kênh FAM, Ct: 28 - Kênh TAMRA; Giếng 3 (Chứng dương (Genotype - Kênh huỳnh quang - Ct)): DHF1- FAM - Ct: 27, DHF2- Cy5 - Ct: 29, DHF3 - Taxas Red - Ct: 28, DHF4 - HEX - Ct: 27; Giếng 4 (Chứng nội tại (Chứng - kênh huỳnh quang - Ct)): HBG - TAMRA - Ct: 25; Giếng 5 (Chứng nước (no template control)): Không ghi nhận tín hiệu]\nNhận định nào sau đây là ĐÚNG:",
+        choices: [
+          "Không duyệt kết quả này vì chứng không đạt chất lượng.",
+          "Mẫu B đang đồng nhiễm serotype DHF1 và HBG.",
+          "Mẫu A kết luận âm tính với virus Dengue vì không ghi nhận tín hiệu huỳnh quang nào.",
+          "Tất cả nhận định trên đều sai"
+        ],
+        correct: 3
+      },
+
+      // === CHUYÊN ĐỀ 3: HÓA SINH & MIỄN DỊCH (24 câu, Câu 2-25) ===
+      {
+        topic: "hoasinh",
+        num: 2,
+        source: "dung",
+        q: "Một KTV Khoa XN hướng dẫn khách hàng tự thu thập nước tiểu 24 giờ tại nhà như sau:\n1. Khách hàng tự chuẩn bị 1 bình tiệt trùng có nắp, dung tích 2-3 lít.\n2. Sau khi thức dậy buổi sáng, tiểu hết nước tiểu trong đêm vào bình, bắt đầu ghi lại giờ.\n3. Trong vòng 24 giờ kể từ lúc ghi lại thời gian, thu thập toàn bộ nước tiểu, kể cả lúc tắm rửa và đi tiểu.\n4. Khách hàng ước lượng tổng thể tích nước tiểu thu thập được.\n5. Khách hàng trộn đều bình nước tiểu và mang trực tiếp bình này tới Khoa XN.\n6. Khách hàng gửi mẫu và ghi tổng thể tích nước tiểu thu thập được cho Khoa XN.\nTheo hướng dẫn \"Sổ tay lấy mẫu\" hiện đang áp dụng tại Khoa XN, tập hợp các hướng dẫn KHÔNG ĐÚNG là:",
+        choices: [
+          "(3), (4), (5).",
+          "(1), (2), (6).",
+          "(1), (2), (5).",
+          "(3), (4), (6)."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 3,
+        source: "dung",
+        q: "Một bệnh nhân nhi 05 tuổi, không hợp tác trong quá trình lấy mẫu, KTV chỉ thu thập được 2 ml máu tĩnh mạch (đủ cho 1 ống máu). Chỉ định xét nghiệm gồm: NS1 và Tổng phân tích tế bào máu ngoại vi. Trong trường hợp này, theo hướng dẫn \"Sổ tay lấy mẫu\" hiện đang áp dụng tại Khoa XN, ống máu lựa chọn sử dụng là:",
+        choices: [
+          "EDTA.",
+          "NaF/EDTA.",
+          "Li-Heparin.",
+          "Serumplast."
+        ],
+        correct: 0
+      },
+      {
+        topic: "hoasinh",
+        num: 4,
+        source: "dung",
+        q: "Một bệnh nhân X, 37 tuổi nhập viện cấp cứu trong tình trạng hôn mê có kết quả xét nghiệm khí máu động mạch như sau: pH ↓, HCO3 ↓, pCO2 ↓. Trong trường hợp hệ thống thiết bị và thuốc thử ở trạng thái tốt nhất, chất lượng mẫu đạt yêu cầu, kết quả XN trên gợi ý đến tình trạng:",
+        choices: [
+          "Kiềm hô hấp.",
+          "Toan hô hấp.",
+          "Toan chuyển hoá.",
+          "Kiềm chuyển hoá."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 5,
+        source: "dung",
+        q: "Cho hình ảnh con đường điều hòa hormones tuyến giáp sau:\n[Hình ảnh: Hypothalamus (TRH), Pituitary Gland (TSH), Thyroid Gland (T4 & T3), Negative feedback, Metabolic Effects in body]\nPhát biểu ĐÚNG là:",
+        choices: [
+          "Cường giáp tại giáp có FT3, FT4, TSH ↑.",
+          "Cường giáp tại tuyến yên có FT3, FT4 ↑, TSH.",
+          "Suy giáp tại giáp có FT3, FT4 ↓, TSH ↑.",
+          "Suy giáp tại tuyến yên có FT3, FT4, TSH ↑."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 6,
+        source: "dung",
+        q: "Bệnh nhân C 5 tuổi, điều trị tại khoa Cấp cứu nhi, chẩn đoán viêm màng não mô cầu. Kết quả XN dịch não tuỷ (DNT) nào sau đây PHÙ HỢP với tình trạng bệnh lý trên:",
+        choices: [
+          "Glucose DNT giảm trong khi Protein DNT tăng cao.",
+          "LDH dịch và lactate dịch tăng cao gợi ý tình trạng nhiễm trùng DNT.",
+          "Dịch não tuỷ vẫn đục, xuất hiện nhiều tế bào bạch cầu đa nhân trung tính.",
+          "Tất cả kết quả trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "hoasinh",
+        num: 7,
+        source: "dung",
+        q: "Các yếu tố có thể gây ảnh hưởng nhiễu đến xét nghiệm sinh hoá là:",
+        choices: [
+          "Hiện tượng tán huyết, tăng bilirubin, lipid máu.",
+          "Hiện tượng nhiễu do sử dụng sai hoặc do nhiễm chất chống đông.",
+          "Hiện tượng tăng protein globulin ở bệnh nhân đa u tuỷ.",
+          "Tất cả yếu tố trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "hoasinh",
+        num: 8,
+        source: "dung",
+        q: "Yếu tố ảnh hưởng nhiều đến xét nghiệm phản ứng miễn dịch là:",
+        choices: [
+          "Kháng thể dị loài và kháng thể tự miễn.",
+          "Hiện tượng móc câu (Hook's effect).",
+          "Kháng nguyên phổ biến gây phản ứng chéo.",
+          "Tất cả yếu tố trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "hoasinh",
+        num: 9,
+        source: "dung",
+        q: "Các yếu tố tiền phân tích ảnh hưởng đến xét nghiệm định lượng %HbA1C là:",
+        choices: [
+          "Các bệnh lý ảnh hưởng đến tuổi thọ và cấu trúc hồng cầu và hemoglobin.",
+          "Bệnh nhân có từng truyền máu trong vòng 3 tháng gần đây.",
+          "Các phương pháp khác nhau khi xét nghiệm định lượng %HbA1C.",
+          "Tất cả các đáp án trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "hoasinh",
+        num: 10,
+        source: "dung",
+        q: "Cho nguyên lý phương pháp sắc ký miễn dịch như sau:\n[Hình ảnh nguyên lý phương pháp sắc ký miễn dịch: Analyte, Labeled antibody, Analyte-labeled antibody complex, Sandwich complex, Primary antibody, Secondary antibody, Test line, Control line, Excess reagent]\nPhát biểu ĐÚNG là:",
+        choices: [
+          "Xét nghiệm miễn dịch thiết kế theo nguyên lí sandwich.",
+          "Xét nghiệm miễn dịch thiết kế theo nguyên lí cạnh tranh.",
+          "Xét nghiệm dương tính khi chỉ xuất hiện duy nhất vạch tín hiệu màu ở vị trí C.",
+          "Xét nghiệm âm tính khi xuất hiện vạch tín hiệu màu ở cả hai vị trí màu C và T."
+        ],
+        correct: 0
+      },
+      {
+        topic: "hoasinh",
+        num: 11,
+        source: "dung",
+        q: "Cho hình ảnh bộ sinh phẩm thử xét nghiệm nhanh DOA Cassettes/ Panel (Urine) (Bộ 4 chỉ số) dùng để phát hiện chất gây nghiện trong nước tiểu.\n[Hình ảnh bộ sinh phẩm thử xét nghiệm nhanh DOA Cassettes/ Panel (Urine)]\nPhát biểu ĐÚNG là:",
+        choices: [
+          "Xét nghiệm miễn dịch thiết kế theo nguyên lí sandwich.",
+          "Xét nghiệm miễn dịch thiết kế theo nguyên lí cạnh tranh.",
+          "Xét nghiệm miễn dịch thiết kế theo nguyên lí gián tiếp.",
+          "Xét nghiệm miễn dịch thiết kế theo nguyên lí trực tiếp."
+        ],
+        correct: 1
+      },
+      {
+        topic: "hoasinh",
+        num: 12,
+        source: "dung",
+        q: "Cho hình ảnh nguyên lí kỹ thuật xét nghiệm miễn dịch vi hạt hóa phát quang như sau:\n[Hình ảnh: Kháng nguyên, Kháng thể đơn dòng, Kháng thể đơn dòng đánh dấu chất Acridinium, + H2O2 (Pre-trigger), NaOH (Trigger) -> Photon 430 nm]\nPhát biểu ĐÚNG là:",
+        choices: [
+          "Lượng kháng nguyên trong mẫu bệnh phẩm tỉ lệ thuận với tín hiệu hoá phát quang.",
+          "Lượng kháng nguyên trong mẫu bệnh phẩm tỉ lệ nghịch với tín hiệu hoá phát quang.",
+          "Lượng kháng nguyên trong mẫu bệnh phẩm tỉ lệ thuận với độ hấp thu quang phổ.",
+          "Lượng kháng nguyên trong mẫu bệnh phẩm tỉ lệ nghịch với độ hấp thu quang phổ."
+        ],
+        correct: 0
+      },
+      {
+        topic: "hoasinh",
+        num: 13,
+        source: "dung",
+        q: "Cho hình ảnh nguyên lí kỹ thuật xét nghiệm miễn dịch điện hóa phát quang như sau:\n[Hình ảnh: Kháng nguyên (sample), Kháng thể đơn dòng đánh dấu biotin (Reagent), Vi hạt từ phủ streptavidin (Reagent), Đo lường]\nPhát biểu ĐÚNG là:",
+        choices: [
+          "Phương pháp áp dụng đối với những phân tử có kích thước lớn như FT4, FT3.",
+          "Tín hiệu quang phát ra từ phản ứng trên tỉ lệ thuận với lượng kháng nguyên trong mẫu thử.",
+          "Biotin tự do tồn tại ở mức nồng độ cao trong máu có thể làm giảm tín hiệu quang từ phản ứng.",
+          "Kháng thể đơn dòng trong thuốc thử sẽ phản ứng đặc hiệu với ruthenium trong mẫu bệnh phẩm"
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 14,
+        source: "dung",
+        q: "BN F là trẻ sơ sinh, chẩn đoán u nguyên bào gan, KQ AFP > 1.200 ng/mL. KQ tiền sử của BN rất cao. KTV sau đó chọn chế độ pha loãng tự động trên máy là 1 : 50 nhưng kết quả vẫn là AFP > 1.200 ng/mL. KTV lấy mẫu huyết tương đó pha loãng với nước muối sinh lý tỉ lệ 1 : 100 rồi tiếp tục lấy mẫu đó pha loãng tự động trên máy tỉ lệ 1 : 50, kết quả AFP cuối cùng đo được trên máy là 1.000 ng/mL. Vậy nồng độ AFP huyết tương ban đầu là:",
+        choices: [
+          "500.000 ng/mL",
+          "1.000.000 ng/mL",
+          "100.000 ng/mL",
+          "5.000.000 ng/mL"
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 15,
+        source: "dung",
+        q: "Một bệnh nhân có chỉ định thực hiện Protein niệu/24 giờ. Biết rằng:\n• Thể tích mẫu nước tiểu 24 giờ thu thập được là 2.000 mL\n• Protein niệu định lượng trên máy sinh hoá là 25,0 mg/dL.\nLượng Protein niệu/24 giờ là:",
+        choices: [
+          "500,0 mg/24 giờ.",
+          "25,0 mg/24 giờ.",
+          "250,0 mg/24 giờ.",
+          "50,0 mg/24 giờ."
+        ],
+        correct: 0
+      },
+      {
+        topic: "hoasinh",
+        num: 16,
+        source: "dung",
+        q: "Khoa Xét nghiệm phát hiện kết quả xét nghiệm Glucose bất thường của bệnh nhân A đang điều trị tại khoa Lão là 1,2 mmol/L (4,6-6,1 mmol/L). Biết rằng bệnh nhân không có dấu hiệu hạ đường huyết cấp tính và kết quả tiền sử hoàn toàn bình thường. Hệ thống thiết bị và thuốc thử đều đảm bảo chất lượng. Mẫu máu chống đông bằng Li- Heparin và không xảy ra hiện tượng tán huyết hay hình thành cục máu đông. Nguyên nhân có thể dẫn đến sự biến đổi trên là:",
+        choices: [
+          "Không tuân thủ đúng thời điểm thu thập mẫu máu.",
+          "Không tuân thủ đúng phác đồ điều trị của bác sĩ.",
+          "Không tuân thủ đúng thời gian vận chuyển mẫu.",
+          "Không tuân thủ đúng thứ tự phân phối mẫu vào chất chống đông."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 17,
+        source: "dung",
+        q: "Bệnh nhân F có kết quả xét nghiệm K+ = 7.5 (mmol/L). Biết rằng kết quả tiền sử nằm trong khoảng tham chiếu.\nBệnh nhân không có triệu chứng tăng kali máu. Mẫu huyết tương không ghi nhận hiện tượng tán huyết. Hệ thống thiết bị hoạt động tốt. Bước xử lý tiếp theo là:",
+        choices: [
+          "Chạy mẫu nội kiểm song song với mẫu bệnh phẩm để kiểm tra.",
+          "Nghi ngờ mẫu bị nhiễm EDTA, đề nghị lấy máu lại để kiểm tra.",
+          "Kiểm tra lại nồng độ K+ bằng phương pháp khác.",
+          "Thông báo lâm sàng về kết quả kali tăng cao, nhanh chóng trả kết quả."
+        ],
+        correct: 1
+      },
+      {
+        topic: "hoasinh",
+        num: 18,
+        source: "dung",
+        q: "Một bệnh nhân 65 tuổi, điều trị tại Khoa Tim mạch có chỉ định ion đồ. Kết quả từ máy phân tích như sau: Na+ = 90 mmol/L (135-150); K+ = 0,9 mmol/L (3,5 – 5,5); Cl- = 40 mmol/L (99-140). Biết rằng thiết bị và thuốc thử đều đạt chất lượng. Bước xử lý tiếp theo là:",
+        choices: [
+          "Kiểm tra tình trạng tán huyết của mẫu máu.",
+          "Kiểm tra thời gian thu thập và vận chuyển mẫu xuống Khoa XN.",
+          "Kiểm tra kết quả tiền sử, chẩn đoán lâm sàng.",
+          "Trả kết quả cho lâm sàng, không giải quyết gì thêm."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 19,
+        source: "dung",
+        q: "Tiếp tục câu 18. Giả sử KTV kiểm tra kết quả tiền sử thấy ion đồ giảm rõ rệt so với hôm trước. Trao đổi với BS lâm sàng thấy không có triệu chứng rối loạn điện giải. Bước xử lý tiếp theo là:",
+        choices: [
+          "Trả kết quả cho lâm sàng, không giải quyết gì thêm.",
+          "Thực hiện kiểm tra lại mẫu máu bằng thiết bị khác để kiểm tra.",
+          "Yêu cầu khoa lâm sàng lấy lại mẫu máu khác kiểm tra vì nghi ngờ mẫu máu bị pha loãng.",
+          "Yêu cầu khoa lâm sàng thực hiện thêm xét nghiệm hormone aldosterone."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 20,
+        source: "dung",
+        q: "Một bệnh nhân 35 tuổi, nhập viện vì đau hạ sườn phải, da niêm vàng, nghi ngờ sỏi mật tắc mật. Kết quả định lượng bilirubin như sau: Bilirubin toàn phần: 213,38 µmol/L; Bilirubin trực tiếp: 412,42 µmol/L. Biết rằng mẫu máu đạt chất lượng. Bước xử lý tiếp theo là:",
+        choices: [
+          "Thông báo cho khoa lâm sàng tình trạng tăng bilirubin quá cao của bệnh nhân.",
+          "Kiểm tra lại giai đoạn trong xét nghiệm vì không phù hợp kết quả bilirubin toàn phần và trực tiếp.",
+          "Yêu cầu khoa lâm sàng thực hiện xét nghiệm bilirubin gián tiếp để loại trừ vàng da trước gan.",
+          "Lấy lại mẫu máu mới để kiểm tra độ lặp kết quả bilirubin trước khi trả kết quả cho lâm sàng."
+        ],
+        correct: 1
+      },
+      {
+        topic: "hoasinh",
+        num: 21,
+        source: "dung",
+        q: "Bệnh nhân 55 tuổi, điều trị tại Khoa Lão, chẩn đoán rối loạn chuyển hoá lipoprotein, viêm gan nhiễm mỡ. Kết quả sinh hoá như sau: AST= 100 UI/L (< 40UI/L); ALT= 120 UI/L (< 39UI/L); Triglycerides = 500 mg/dL (30-150 mg/dL); Cholesterol toàn phần = 250 mg/dL (150-200 mg/dL); HDL-c=30 mg/dL (40-60 mg/dL); LDL-c=120 mg/dL (< 150mg/dL) (LDL-c được tính toán theo công thức Friedewald). Biết rằng thiết bị và hoá chất đạt chất lượng và bệnh nhân nhịn đói trước khi lấy mẫu. Bước xử lý tiếp theo là:",
+        choices: [
+          "Trả kết quả sinh hoá cho lâm sàng và cảnh báo về nồng độ triglycerides cao.",
+          "Kiểm tra lại nồng độ HDL-c vì kết quả quá thấp không phù hợp với chẩn đoán lâm sàng.",
+          "Xét nghiệm lại nồng độ LDL-c bằng phương pháp trực tiếp thay cho công thức Friedewald.",
+          "Yêu cầu Khoa lâm sàng lấy lại mẫu để kiểm tra."
+        ],
+        correct: 2
+      },
+      {
+        topic: "hoasinh",
+        num: 22,
+        source: "dung",
+        q: "Bệnh nhân nam,13 tuổi, thực hiện XN Creatinin và eGFR, kết quả như sau:\nCreatinin = 0,6 (mg/dL) (KTC: 0,43-0,94 mg/dL);\neGFR = 156 mL/min/1,73 m²\nBiết rằng hóa chất, thiết bị hoạt động ổn định.\neGFR tính toán dựa trên công thức CKD-EPI (2021).\nHướng xử lí PHÙ HỢP là:",
+        choices: [
+          "Cần Calib và QC lại XN Creatinin.",
+          "Liên hệ lâm sàng để hỏi về tình trạng suy thận.",
+          "Trả KQ mà không cần xử lí gì thêm.",
+          "Không có xử lí nào là phù hợp."
+        ],
+        correct: 3
+      },
+      {
+        topic: "hoasinh",
+        num: 23,
+        source: "dung",
+        q: "Bệnh nhân C, nữ, 20 tuổi, đến khám sức khỏe định kỳ.\nKết quả Creatinin = 0,75 mg/dL (0,7 – 1,3 mg/dL), Kết quả eGFR = 98,5 mL/min/1,73m².\nBiết: (i) Bệnh nhân chỉ lấy ống Heparin, đạt chất lượng; (ii) Hệ thống thiết bị, thuốc thử đạt chất lượng; (iii) PXN sử dụng công thức MDRD; (iv) Định lượng Creatinin bằng Phương pháp enzymatic; (v) Không tiền sử.\nHướng xử lí tiếp theo là:",
+        choices: [
+          "Trả kết quả cho lâm sàng, đổi eGFR thành > 60 mL/min/1.73m².",
+          "Thực hiện lại xét nghiệm trên máy khác bằng phương pháp Jaffé.",
+          "Nghi ngờ thuốc thử biến tính, cần thực hiện CALIB và QC lại.",
+          "Trả kết quả cho lâm sàng, kèm ghi chú kết quả eGFR mang tính tham khảo."
+        ],
+        correct: 0
+      },
+      {
+        topic: "hoasinh",
+        num: 24,
+        source: "dung",
+        q: "Bệnh nhân được chỉ định xét nghiệm Thyrogobulin theo dõi sau phẫu thuật cắt bỏ khối u tuyến giáp.\nKết quả trước phẫu thuật là: 110 ng/mL (3.5 - 77 ng/mL)\nKết quả ngay sau phẫu thuật là: 103 ng/mL (3.5 - 77 ng/mL)\nLâm sàng báo cáo kết quả này có thể không phù hợp vì đã phẫu thuật cắt bỏ khối u tuyến giáp. Tuy nhiên khi kiểm tra đối chiếu, lấy lại mẫu để kiểm tra, kết quả mẫu sau phẫu thuật là không thay đổi đáng kể.\nNguyên nhân dẫn đến hiện tượng này là:",
+        choices: [
+          "Mẫu chứa chất có cấu trúc tương tự Thyroglobulin nên dương tính giả.",
+          "Mẫu có chứa nồng độ biotin quá cao, làm kết quả bị ảnh hưởng nhiễu.",
+          "Mẫu có nồng độ Thyroglobulin quá cao dẫn đến hiện tượng Hook.",
+          "Có thể còn sót lại tế bào ung thư giáp hoặc do Thyroglobulin trước đó chưa đào thải hoàn toàn."
+        ],
+        correct: 3
+      },
+      {
+        topic: "hoasinh",
+        num: 25,
+        source: "dung",
+        q: "Bệnh nhân nhập viện với hội chứng Cushing ngoại sinh, nguyên nhân do lạm dụng glucocorticoid kéo dài trong điều trị bệnh lý viêm khớp. Kết quả xét nghiệm lúc nhập viện là: Cortisol (lúc 8–9 giờ): 1.000 nmol/L (133 – 537 nmol/L).\nBiết rằng hóa chất, thiết bị hoạt động trạng thái bình thường. Mẫu đạt chất lượng.\nNguyên nhân có thể dẫn đến hiện tượng này là:",
+        choices: [
+          "Thuốc Glucorticoid có cấu trúc tương tự cortisol.",
+          "Chưa nhịn đói trước khi xét nghiệm.",
+          "Nồng độ biotin quá cao làm kết quả bị nhiễu.",
+          "Hiện tượng Hook."
+        ],
+        correct: 0
+      },
+
+      // === CHUYÊN ĐỀ 4: HUYẾT HỌC & TRUYỀN MÁU (23 câu, Câu 3-25) ===
+      {
+        topic: "huyethoc",
+        num: 3,
+        source: "dung",
+        q: "Kết quả soi cặn lắng nước tiểu xuất hiện nhiều hình ảnh như sau:\n[Hình ảnh soi cặn lắng nước tiểu thấy các tinh thể hình phong thư]\nĐây là:",
+        choices: [
+          "Tinh thể calcium oxalate.",
+          "Tinh thể acid uric.",
+          "Tinh thể triple phosphate.",
+          "Không có đáp án đúng."
+        ],
+        correct: 0
+      },
+      {
+        topic: "huyethoc",
+        num: 4,
+        source: "dung",
+        q: "Các yếu tố tiền phân tích có thể ảnh hưởng đến kết quả xét nghiệm đông máu là:",
+        choices: [
+          "Tình trạng tán huyết, tăng lipid máu và tăng bilirubin máu (chỉ số HIL).",
+          "Chất kháng đông như heparin, EDTA, thuốc kháng vitamin K.",
+          "Chỉ số Hct > 55% hoặc < 20–25% có thể ảnh hưởng đến kết quả đông máu.",
+          "Tất cả đáp án trên."
+        ],
+        correct: 3
+      },
+      {
+        topic: "huyethoc",
+        num: 5,
+        source: "dung",
+        q: "Phiếu thông tin hoá chất xét nghiệm PT của bộ sinh phẩm The STA® – NeOPTimal kits (Stago, Pháp) như sau. Thông tin ĐÚNG về quy cách chuẩn bị mẫu bệnh phẩm là:\n[Hình ảnh đoạn văn tiếng Anh: 6/ SPECIMEN COLLECTION AND TREATMENT: Blood (9 vol.) is collected in 0.109 M (i.e., 3.2 %) trisodium citrate anticoagulant (1 vol.)... Centrifugation: 15 minutes at 2000-2500 g. Plasma storage: 24 hours at 20 ± 5 °C. Do not store plasma at 2-8 °C.]",
+        choices: [
+          "Tỉ lệ thể tích chất chống đông và máu là 1:4.",
+          "Tốc độ ly tâm 2000 – 2500 vòng/phút (rpm) trong 15 phút.",
+          "Bảo quản huyết tương trong 24 giờ ở 2–8°C.",
+          "Sử dụng chất chống đông là trisodium citrate 3,2%"
+        ],
+        correct: 3
+      },
+      {
+        topic: "huyethoc",
+        num: 6,
+        source: "dung",
+        q: "Cho hình ảnh nguyên lí xét nghiệm như sau. Phát biểu ĐÚNG là:\n[Hình ảnh sơ đồ nguyên lí trở kháng (Sample nozzle, Sheath fluid, Aperture, Collection tube, Electrode, Detection Area)]",
+        choices: [
+          "Tế bào có kích thước càng lớn thì tín hiệu trở kháng càng nhỏ và ngược lại.",
+          "Tế bào càng nhiều hạt trong bào tương càng làm tăng mức độ tán xạ laser.",
+          "Hồng cầu có kích thước càng nhỏ càng dễ dàng bị nhầm lẫn thành các tiểu cầu và ngược lại.",
+          "Tất cả đáp án trên đều đúng."
+        ],
+        correct: 2
+      },
+      {
+        topic: "huyethoc",
+        num: 7,
+        source: "dung",
+        q: "Cho hình ảnh nguyên lí xét nghiệm như sau. Phát biểu ĐÚNG là:\nNhuộm huỳnh quang tế bào (Fluorescent staining)\n[Hình ảnh sơ đồ nguyên lí đếm tế bào dòng chảy với nguồn sáng laser: Trục Y (SFL - Side Fluorescent Light), Trục X (SSC - Side Scatter Light), Trục Z (FSC - Forward Scatter Light)]",
+        choices: [
+          "Tế bào đầu dòng (non) hoặc tế bào lympho hoạt hóa thường có tín hiệu SFL thấp.",
+          "Tế bào Neutrophils thường có tín hiệu SSC cao hơn so với tế bào Eosinophils.",
+          "Tế bào có kích thước càng lớn thì tín hiệu FSC càng lớn",
+          "Tất cả đáp án trên đều đúng."
+        ],
+        correct: 2
+      },
+      {
+        topic: "huyethoc",
+        num: 8,
+        source: "dung",
+        q: "Một BN A, nam, 20 tuổi, điều trị tại khoa Huyết học. Có kết quả aPTT 56 giây (KTC: 25–35 giây), aPTT chứng 29 giây; trong khi đó kết quả xét nghiệm PT và fibrinogen là bình thường. Bác sĩ chỉ định thực hiện xét nghiệm aPTT hỗn hợp, kết quả như bảng sau:\n[Bảng 1:1 Mixing study: aPTT ban đầu: 56 giây; aPTT hỗn hợp (Không ủ: 55 giây, Ủ 37°C trong 2 giờ: 62 giây); aPTT chứng (Ban đầu: 29 giây, Không ủ: 29 giây, Ủ 37°C trong 2 giờ: 29 giây)]\nTrong trường hợp trang thiết bị và hoá chất là tốt nhất, phát biểu ĐÚNG là:",
+        choices: [
+          "BN thiếu hụt yếu tố đông máu con đường nội sinh.",
+          "BN thiếu hụt yếu tố đông máu con đường ngoại sinh.",
+          "BN thiếu hụt yếu tố đông máu con đường chung.",
+          "BN hiện diện kháng đông lưu hành trong huyết tương."
+        ],
+        correct: 3
+      },
+      {
+        topic: "huyethoc",
+        num: 9,
+        source: "dung",
+        q: "Cho hình ảnh nguyên lí xét nghiệm đông máu như sau. Phát biểu ĐÚNG là:\n[Hình ảnh sơ đồ nguyên lí xét nghiệm đông máu theo cường độ ánh sáng truyền qua (transmittance) theo thời gian]",
+        choices: [
+          "Phát hiện hiện tượng đông máu nhờ theo dõi sự gia tăng độ đục.",
+          "Nguyên lý xét nghiệm không bị ảnh hưởng bởi thuốc kháng đông.",
+          "Không bị ảnh hưởng bởi yếu tố tán huyết, tăng lipid, tăng bilirubin.",
+          "Tất cả đáp án trên đều đúng."
+        ],
+        correct: 0
+      },
+      {
+        topic: "huyethoc",
+        num: 10,
+        source: "dung",
+        q: "BN B, nữ, 65 tuổi, có thực hiện xét nghiệm đông máu và sinh hóa – miễn dịch tại khoa.\n• Ban đầu, thực hiện đông máu trên máy ACL-TOP 500 (IL) thấy KQ aPTT kéo dài, không thể xác định.\n• KTV tại vị trí chuyên môn mở rộng thời gian đo lên 150 giây, máy vẫn báo không xác định thời gian đông.\n• KTV chuyển sang máy CN-6000 (Sysmex), mở rộng thời gian đo lên 300 giây, máy vẫn báo không xác định được.\nTrong trường hợp, thiết bị-hóa chất vẫn ổn định. Hành động nào sau đây là phù hợp:",
+        choices: [
+          "Trả kết quả cho lâm sàng, ghi chú đã kiểm tra trên hai thiết bị.",
+          "Kiểm tra lại chất lượng mẫu bệnh phẩm và yêu cầu lấy lại mẫu để kiểm tra một lần nữa.",
+          "Thay hóa chất, lập tức QC lại cả hai máy vì nghi ngờ cả hai máy đều có vấn đề.",
+          "Gửi mẫu sang đơn vị khác thực hiện trên thiết bị sử dụng phương pháp đo độ nhớt huyết tương."
+        ],
+        correct: 1
+      },
+      {
+        topic: "huyethoc",
+        num: 11,
+        source: "dung",
+        q: "BN C, nam, 70 tuổi có kết quả công thức máu như sau:\n• RBC 0,65 x 10¹²/L; HGB 104 g/L; HCT 0,08; MCV 123 fL; MCH 159,8 pg; MCHC 1.295 g/L;\n• PLT 364 x 10⁹/L;\n• WBC 6,0 x 10⁹/L.\nQuay ly tâm ống máu không thấy hiện tượng tán huyết, phần huyết cầu tập trung sát dưới đáy ống nghiệm. KTV tiến hành kiểm tra hồng cầu trên lame thấy hình ảnh sau:\n[Hình ảnh tiêu bản máu ngoại vi cho thấy hồng cầu ngưng kết thành đám]\nHướng xử lí nào là HỢP LÍ NHẤT trong tình huống này:",
+        choices: [
+          "Thực hiện lại nội kiểm thiết bị vì nghi ngờ sai số do hệ thống.",
+          "Sử dụng buồng đếm Neubauer để phân tích lại số lượng hồng cầu.",
+          "Lấy lại mẫu BN và chống đông bằng chất citrate.",
+          "Lấy máu BN tại chỗ và phân tích ngay hoặc ủ ấm 37°C"
+        ],
+        correct: 3
+      },
+      {
+        topic: "huyethoc",
+        num: 12,
+        source: "dung",
+        q: "Điều kiện thích hợp để bảo quản chế phẩm tiểu cầu là:",
+        choices: [
+          "-20°C đến -10°C kèm lắc liên tục.",
+          "20°C đến 24°C kèm lắc liên tục",
+          "12°C đến 24°C kèm lắc liên tục.",
+          "0°C đến 10°C kèm lắc liên tục."
+        ],
+        correct: 1
+      },
+      {
+        topic: "huyethoc",
+        num: 13,
+        source: "dung",
+        q: "Một BN D, nam, 84 tuổi, có kết quả định nhóm máu như sau:\n[Hình bảng kết quả ống nghiệm: Phương pháp trực tiếp (Anti-A: âm tính, Anti-B: âm tính, Anti-D: dương tính, Ctrl: âm tính), Phương pháp gián tiếp (Hồng cầu mẫu A: âm tính, Hồng cầu mẫu B: dương tính)]\nTrong trường hợp thiết bị, hoá chất, mẫu trong tình trạng tốt nhất, KTV thực hiện theo đúng quy trình ban hành, kết luận nào sau đây là hợp lí nhất. (Biết rằng: auto control, chứng huyết tương AB, chứng HC O đều âm tính)",
+        choices: [
+          "Không thể kết luận do tự chứng âm tính.",
+          "Có sự hiện diện của kháng thể bất thường trong máu.",
+          "Kháng nguyên bề mặt hồng cầu suy yếu do sinh lý.",
+          "BN vừa suy giảm kháng nguyên A và B vừa tồn tại kháng thể bất thường."
+        ],
+        correct: 2
+      },
+      {
+        topic: "huyethoc",
+        num: 14,
+        source: "dung",
+        q: "Tiếp tục câu 13. Để xử lí trường hợp bất đồng nhóm máu này, cần thực hiện:",
+        choices: [
+          "Lấy kết quả định nhóm máu từ phương pháp gián tiếp, không làm gì thêm.",
+          "Rửa hồng cầu với nước muối ấm hoặc ủ ấm mẫu trước khi định nhóm máu.",
+          "Hấp phụ kháng thể bất thường bằng HC mẫu O, sử dụng huyết tương sau xử lí để định nhóm máu gián tiếp.",
+          "Lặp lại kỹ thuật một lần nữa, ủ lạnh phương pháp trực tiếp để tăng hoạt động KN-KT."
+        ],
+        correct: 3
+      },
+      {
+        topic: "huyethoc",
+        num: 15,
+        source: "dung",
+        q: "Cho kết quả sàng lọc kháng thể bất thường (Coombs gián tiếp) như hình sau:\n[Hình: Card neutral (Cell 1, Cell 2, Cell 3) | Card AHG (Cell 1, Cell 2, Cell 3)]\nHãy chọn phát biểu ĐÚNG (biết rằng cell check đạt):",
+        choices: [
+          "Phản ứng dương tính cho thấy tồn tại kháng thể bất thường lưu hành huyết tương BN.",
+          "Phản ứng dương tính có thể gặp ở những BN bị ngưng kết lạnh, tự miễn hệ thống.",
+          "Phản ứng dương tính trong trường hợp BN bị suy giảm miễn dịch.",
+          "Tất cả phát biểu trên đều đúng."
+        ],
+        correct: 0
+      },
+      {
+        topic: "huyethoc",
+        num: 16,
+        source: "dung",
+        q: "Cho kết quả thử nghiệm Coombs trực tiếp như hình sau:\n[Hình: Card neutral | Card AHG]\nHãy chọn phát biểu ĐÚNG (biết rằng cell check đạt):",
+        choices: [
+          "Phản ứng dương tính cho thấy tồn tại kháng thể bất thường lưu hành huyết tương BN.",
+          "Phản ứng dương tính cho thấy tồn tại kháng thể bất thường bám trên bề mặt hồng cầu.",
+          "Phản ứng dương tính trong trường hợp BN bị suy giảm miễn dịch.",
+          "Tất cả phát biểu trên đều đúng."
+        ],
+        correct: 1
+      },
+      {
+        topic: "huyethoc",
+        num: 17,
+        source: "dung",
+        q: "BN E, đến khám sức khoẻ định kỳ, kết quả Công thức máu có PLT giảm, trong khi BN không có biểu hiện xuất huyết giảm tiểu cầu hay bệnh lý liên quan đông-cầm máu. Thực hiện phết máu ngoại biên kiểm tra thấy rải rác các hình ảnh như hình dưới. Hãy chọn hướng xử lý đúng nhất (Biết rằng kết quả QC đạt).",
+        choices: [
+          "In-ký trả kết quả, chú thích đã kiểm tra tiểu cầu trên lame.",
+          "Liên hệ bộ phận lấy mẫu, yêu cầu lấy lại mẫu BN.",
+          "Gửi mẫu sang Bệnh viện Truyền máu huyết học để kiểm tra.",
+          "Kiểm tra mẫu bệnh phẩm trên một thiết bị khác."
+        ],
+        correct: 1
+      },
+      {
+        topic: "huyethoc",
+        num: 18,
+        source: "dung",
+        q: "BN F đến khám sức khoẻ định kỳ, kết quả công thức máu thấy: (i) Thiếu máu hồng cầu nhỏ nhược sắc, và RDW tăng; (ii) tăng %LYMPHO và tăng số lượng tế bào LYMPHO; (iii) trên máy báo NRBC. Thực hiện phết máu ngoại biên để kiểm tra thì thấy hình ảnh như hình dưới. Hãy chọn hướng xử lý phù hợp nhất (Biết rằng kết quả QC đạt).",
+        choices: [
+          "Bách phân lại công thức bạch cầu hoặc chọn chế độ phân tích phù hợp hơn với NRBC",
+          "Đề nghị thực hiện điện di hemoglobin vì nghi ngờ Thalassemia.",
+          "Gửi mẫu sang Bệnh viện Truyền máu huyết học để kiểm tra vì nghi ngờ có sự hiện diện của tế bào BLAST.",
+          "Gửi mẫu sang bệnh viện Bệnh Nhiệt Đới vì nghi ngờ BN mắc kí sinh trùng sốt rét."
+        ],
+        correct: 0
+      },
+      {
+        topic: "huyethoc",
+        num: 19,
+        source: "dung",
+        q: "BN L, nhập viện với tình trạng sốc nhiễm trùng, gan lách to, da niêm nhợt nhạt. Công thức máu thấy thiếu máu đẳng sắc đẳng bào, giảm mạnh PLT. Mặc khác, kết quả tăng WBC, đặc biệt là %MONO và #MONO. Thực hiện phết máu ngoại biên kiểm tra thấy nhiều tế bào như hình dưới. Hãy chọn hướng xử lý phù hợp nhất (Biết rằng kết quả QC đạt).",
+        choices: [
+          "Bách phân lại công thức bạch cầu hoặc chọn chế độ phân tích phù hợp hơn với NRBC",
+          "Đề nghị thực hiện điện di hemoglobin vì nghi ngờ Thalassemia .",
+          "Gửi mẫu sang Bệnh viện Truyền máu huyết học để kiểm tra vì nghi ngờ có sự hiện diện của tế bào BLAST.",
+          "Gửi mẫu sang bệnh viện Bệnh Nhiệt Đới vì nghi ngờ BN mắc kí sinh trùng sốt rét."
+        ],
+        correct: 2
+      },
+      {
+        topic: "huyethoc",
+        num: 20,
+        source: "dung",
+        q: "BN M, nữ, 25 tuổi, sốt ngày 3 không rõ nguyên nhân, xuất hiện nốt phát ban ngoài da. Biểu đồ tán xạ kênh WDF trên máy XN-2000 như hình sau. Biết rằng QC đạt, mẫu không đông, trục hoành là tín hiệu SSC và trục tung là tín hiệu SFL\n[Hình: Biểu đồ WDF (trục tung SFL, trục hoành SSC)]\nNhận định ĐÚNG là:",
+        choices: [
+          "Nghi ngờ xuất hiện kết cụm tiểu cầu gây hiện tượng giảm giả tạo.",
+          "Nghi ngờ xuất hiện nhiều hồng cầu nhân do BN thiếu máu.",
+          "Nghi ngờ xuất hiện nhiều lympho hoạt hóa hay lympho phản ứng.",
+          "Nghi ngờ xuất hiện nhiều Eosinophile do nhiễm ký sinh trùng."
+        ],
+        correct: 2
+      },
+      {
+        topic: "huyethoc",
+        num: 21,
+        source: "dung",
+        q: "Tiếp tục câu 20, kết quả PLT của BN M giảm còn 90 x 109/L. Biết rằng BN này dương tính NS1, ngoài ra, hệ thống máy móc, thuốc thử đều ổn định. Là KTV tại vị trí duyệt kết quả, hành động tiếp theo là:",
+        choices: [
+          "Chạy kèm mẫu bệnh phẩm này cùng với mẫu QC để kiểm tra chất lượng xét nghiệm.",
+          "Kiểm tra tiểu cầu bằng buồng đếm NeuBauer hoặc phết máu để đối chiếu kết quả.",
+          "Bách phân lại công thức máu vì nghi ngờ hồng cầu nhỏ làm nhiễu kết quả xét nghiệm",
+          "Phù hợp với tình trạng lâm sàng và kết quả NS1, không xử lí gì thêm"
+        ],
+        correct: 3
+      },
+      {
+        topic: "huyethoc",
+        num: 22,
+        source: "dung",
+        q: "Một BN Y, nữ, 27 tuổi, chẩn đoán alpha thalassemia thể nhẹ (trait), làm xét nghiệm công thức máu trên hệ thống XN-2000. Kết quả thấy RBC, HGB, MCV đều giảm; PLT 1.350 x 109/L. Dưới đây là biểu đồ kênh RBC/PLT và hình ảnh kiểm tra tiểu cầu trên lame\n[Hình: Biểu đồ RBC và PLT | Phết máu ngoại biên]\nNhận định nào sau đây là hợp lí nhất? (Biết rằng kết quả QC đạt)",
+        choices: [
+          "BN bị loạn sinh tuỷ, đề nghị xét nghiệm JAK2 và BCR/ABL.",
+          "Hồng cầu nhỏ làm nhiễu phương pháp đo điện trở kháng kênh PLT.",
+          "Mẫu máu có hiện tượng kết cụm tiểu cầu, dẫn đến tăng số lượng PLT.",
+          "Mẫu máu BN bị ngưng kết lạnh, làm giảm số lượng RBC."
+        ],
+        correct: 1
+      },
+      {
+        topic: "huyethoc",
+        num: 23,
+        source: "dung",
+        q: "Cho các hình ảnh làn máu dàn sau:\n[Hình: (i), (ii), (iii), (iv)]\nNhận định nào sau đây là HỢP LÍ NHẤT khi nói về những nguyên nhân có thể dẫn đến thất bại khi thực hiện các làn máu dàn trên:",
+        choices: [
+          "Hình (i) – Góc đặt lame kéo thấp; tốc độ kéo quá chậm; giọt máu lớn; độ nhớt máu thấp.",
+          "Hình (ii) – Bề mặt lame kéo không được vệ sinh sạch sẽ, hoặc bề mặt gồ ghề sẽ nên làn máu răng cưa.",
+          "Hình (iii) – Góc đặt lame kéo cao; tốc độ kéo quá nhanh; giọt máu nhỏ; độ nhớt máu cao.",
+          "Hình (iv) – Bề mặt lame kéo không được vệ sinh sạch sẽ, tồn tại những vết mỡ, dầu làm loang lổ."
+        ],
+        correct: 1
+      },
+      {
+        topic: "huyethoc",
+        num: 24,
+        source: "dung",
+        q: "BN X, 40 tuổi, chỉ định truyền 1 đơn vị HCL O, Rh+ 350 mL. KTV thực hiện quy trình phát máu có kết quả như sau:\nKết quả định nhóm máu BN trên card: Anti A: Âm | Anti B: Âm | Anti D: 4+ | Ctrl: Âm | HC A: 4+ | HC B: 4+\nKết quả định nhóm máu BN trong ống nghiệm: Anti A: Âm | Anti B: Âm | Anti AB: Âm | Anti D: 3+\nKết quả định nhóm máu túi đơn vị máu trong ống nghiệm: Anti A: Âm | Anti B: Âm | Anti AB: Âm | Anti D: 4+\nKết quả phản ứng tự chứng: Môi trường nước muối, nhiệt độ phòng: Âm tính | Gel card AHG, 37°C: Âm tính\nKết quả phản ứng hoà hợp: Môi trường nước muối, nhiệt độ phòng: Âm tính | Gel card AHG, 37°C: 2+\nPhát biểu nào sau đây là hợp lí nhất:",
+        choices: [
+          "Kết quả cho thấy đơn vị máu này phù hợp với BN X.",
+          "Kết quả cho thấy bất đồng nhóm máu hệ ABO giữa BN X và túi máu.",
+          "Kết quả cho thấy BN có kháng thể bất thường chống lại túi máu.",
+          "Kết quả cho thấy bất đồng nhóm máu hệ Rhesus giữa BN X và túi máu."
+        ],
+        correct: 2
+      },
+      {
+        topic: "huyethoc",
+        num: 25,
+        source: "dung",
+        q: "Dựa vào tình huống câu 24, chọn hướng xử lí PHÙ HỢP NHẤT:",
+        choices: [
+          "Yêu cầu điều dưỡng lấy lại mẫu vì nghi ngờ lấy nhầm BN.",
+          "Yêu cầu đổi trả túi máu vì bệnh viện Truyền máu huyết học cung cấp sai chế phẩm.",
+          "Yêu cầu thực hiện lại xét nghiệm một lần nữa vì nghi ngờ kết quả ban đầu không tin cậy.",
+          "Yêu cầu thay đổi túi hồng cầu lắng khác, thực hiện lại phản ứng hoà hợp."
+        ],
+        correct: 3
+      }
+    ];
+
+    const TOPIC_MAP = Object.fromEntries(TOPICS.map(t => [t.id, t.name]));
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let selectedTopic = "all";
+    let deck = [];
+    let currentIdx = 0;
+    let okCount = 0;
+    let errCount = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let answered = false;
+    let wrongList = [];
+    let startTime = 0;
+
+    const $ = (id) => document.getElementById(id);
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderTopics() {
+      const grid = $("topic-grid");
+      grid.innerHTML = "";
+      TOPICS.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "topic-btn" + (t.id === selectedTopic ? " active" : "");
+        btn.innerHTML = `<div class="topic-title">${t.name}</div><div class="topic-meta">${t.desc}</div>`;
+        btn.onclick = () => {
+          selectedTopic = t.id;
+          renderTopics();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildDeck(sourceQuestions) {
+      const shuffleQ = $("opt-shuffle-q").checked;
+      const shuffleA = $("opt-shuffle-a").checked;
+      const base = shuffleQ ? shuffle(sourceQuestions) : [...sourceQuestions];
+      return base.map(item => {
+        const indexed = item.choices.map((text, idx) => ({ text, isCorrect: idx === item.correct }));
+        const finalChoices = shuffleA ? shuffle(indexed) : indexed;
+        return { ...item, displayChoices: finalChoices };
+      });
+    }
+
+    function startQuiz(customList = null) {
+      const pool = customList || (selectedTopic === "all"
+        ? QUESTIONS
+        : QUESTIONS.filter(q => q.topic === selectedTopic));
+      deck = buildDeck(pool);
+      currentIdx = 0;
+      okCount = 0;
+      errCount = 0;
+      streak = 0;
+      bestStreak = 0;
+      wrongList = [];
+      startTime = Date.now();
+
+      $("start-screen").classList.add("hidden");
+      $("summary-screen").classList.add("hidden");
+      $("quiz-screen").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = deck[currentIdx];
+      $("stat-progress").textContent = `Câu ${currentIdx + 1} / ${deck.length}`;
+      $("stat-ok").textContent = `Đúng: ${okCount}`;
+      $("stat-err").textContent = `Sai: ${errCount}`;
+      $("stat-streak").textContent = `Chuỗi: ${streak}`;
+      $("progress-bar").style.width = `${((currentIdx) / deck.length) * 100}%`;
+
+      $("q-topic").textContent = `${TOPIC_MAP[q.topic]} • Câu ${q.num}`;
+      $("q-purple-note").classList.toggle("hidden", q.source !== "purple_selected");
+      $("q-text").textContent = q.q;
+
+      const fb = $("feedback");
+      fb.className = "feedback";
+      fb.textContent = "";
+      $("btn-next").disabled = true;
+      $("btn-next").textContent = currentIdx === deck.length - 1 ? "Xem kết quả" : "Câu tiếp theo →";
+
+      const choicesEl = $("choices");
+      choicesEl.innerHTML = "";
+      q.displayChoices.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "choice";
+        btn.innerHTML = `<span class="choice-key">${LETTERS[idx]}</span><span></span>`;
+        btn.querySelector("span:last-child").textContent = c.text;
+        btn.onclick = () => selectChoice(idx);
+        choicesEl.appendChild(btn);
+      });
+    }
+
+    function selectChoice(idx) {
+      if (answered) return;
+      answered = true;
+      const q = deck[currentIdx];
+      const buttons = Array.from($("choices").children);
+      const chosen = q.displayChoices[idx];
+      const correctIdx = q.displayChoices.findIndex(c => c.isCorrect);
+
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correctIdx) btn.classList.add("correct");
+      });
+
+      const fb = $("feedback");
+      if (chosen.isCorrect) {
+        okCount++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        fb.className = "feedback ok";
+        fb.textContent = "Chính xác!";
+      } else {
+        errCount++;
+        streak = 0;
+        buttons[idx].classList.add("wrong");
+        fb.className = "feedback err";
+        fb.textContent = `Chưa đúng! Đáp án đúng là ${LETTERS[correctIdx]}: ${q.displayChoices[correctIdx].text}`;
+        wrongList.push({
+          ...q,
+          userAnswer: `${LETTERS[idx]}. ${chosen.text}`,
+          correctAnswer: `${LETTERS[correctIdx]}. ${q.displayChoices[correctIdx].text}`
+        });
+      }
+
+      $("stat-ok").textContent = `Đúng: ${okCount}`;
+      $("stat-err").textContent = `Sai: ${errCount}`;
+      $("stat-streak").textContent = `Chuỗi: ${streak}`;
+      $("progress-bar").style.width = `${((currentIdx + 1) / deck.length) * 100}%`;
+      $("btn-next").disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!answered) return;
+      if (currentIdx < deck.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    }
+
+    function showSummary() {
+      $("quiz-screen").classList.add("hidden");
+      $("summary-screen").classList.remove("hidden");
+
+      const total = deck.length;
+      const pct = total ? Math.round((okCount / total) * 100) : 0;
+      const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+      const mm = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+      const ss = String(elapsedSec % 60).padStart(2, "0");
+
+      $("sum-score").textContent = `${okCount}/${total}`;
+      $("sum-pct").textContent = `${pct}%`;
+      $("sum-time").textContent = `${mm}:${ss}`;
+      $("sum-best-streak").textContent = bestStreak;
+
+      const retryBtn = $("btn-retry-wrong");
+      const reviewSection = $("review-section");
+      const reviewList = $("review-list");
+
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        reviewSection.classList.remove("hidden");
+        reviewList.innerHTML = "";
+        wrongList.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "review-item";
+          div.innerHTML = `
+            <div class="q-meta"><span class="badge">${TOPIC_MAP[item.topic]} • Câu ${item.num}</span></div>
+            <div class="review-q"></div>
+            <div class="review-ans" style="color: var(--err);"><strong>Bạn chọn:</strong> <span></span></div>
+            <div class="review-ans" style="color: var(--ok);"><strong>Đáp án đúng:</strong> <span></span></div>
+          `;
+          div.querySelector(".review-q").textContent = item.q;
+          div.querySelectorAll(".review-ans span")[0].textContent = item.userAnswer;
+          div.querySelectorAll(".review-ans span")[1].textContent = item.correctAnswer;
+          reviewList.appendChild(div);
+        });
+      } else {
+        retryBtn.classList.add("hidden");
+        reviewSection.classList.add("hidden");
+      }
+    }
+
+    $("btn-start").onclick = () => startQuiz();
+    $("btn-next").onclick = nextQuestion;
+    $("btn-quit").onclick = () => {
+      $("quiz-screen").classList.add("hidden");
+      $("start-screen").classList.remove("hidden");
+    };
+    $("btn-restart").onclick = () => {
+      $("summary-screen").classList.add("hidden");
+      $("start-screen").classList.remove("hidden");
+    };
+    $("btn-retry-wrong").onclick = () => {
+      if (wrongList.length > 0) startQuiz(wrongList);
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if ($("quiz-screen").classList.contains("hidden")) return;
+      const key = e.key.toUpperCase();
+      if (!answered) {
+        const idxMap = { "1": 0, "2": 1, "3": 2, "4": 3, "A": 0, "B": 1, "C": 2, "D": 3 };
+        if (key in idxMap && idxMap[key] < deck[currentIdx].displayChoices.length) {
+          selectChoice(idxMap[key]);
+        }
+      } else if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    renderTopics();
+  </script>
+</body>
+</html>
